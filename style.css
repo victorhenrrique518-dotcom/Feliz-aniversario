@@ -1,0 +1,146 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050805;
+    color: #39ff74;
+
+    font-family: "Courier New", monospace;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+
+
+.terminal {
+    width: 100%;
+    max-width: 800px;
+
+    min-height: 500px;
+
+    background-color: #080e09;
+
+    border: 1px solid #238b45;
+
+    box-shadow:
+        0 0 15px #123b20,
+        inset 0 0 20px #07160b;
+}
+
+
+
+.terminal-header {
+    background-color: #12351c;
+
+    padding: 12px 15px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    display: flex;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #238b45;
+}
+
+
+#screen {
+    padding: 25px;
+
+    min-height: 450px;
+}
+
+#output {
+    white-space: pre-wrap;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+}
+
+
+.input-area {
+    display: flex;
+    align-items: center;
+
+    margin-top: 20px;
+
+    gap: 10px;
+}
+
+.input-area span {
+    white-space: nowrap;
+}
+
+input {
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    color: #39ff74;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    width: 100%;
+    caret-color: #39ff74;
+}
+
+
+.terminal {
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+        box-shadow: 0 0 8px #123b20;
+    }
+
+    to {
+        box-shadow: 0 0 20px #238b45;
+    }
+
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        align-items: flex-start; /* Evita que o teclado esconda o terminal */
+    }
+
+    .terminal {
+        min-height: 85vh;
+    }
+
+    .terminal-header {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    #screen {
+        padding: 15px;
+        min-height: auto;
+    }
+
+    #output {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    input {
+        font-size: 16px; /* Evita o zoom automático no iPhone */
+    }
+}
